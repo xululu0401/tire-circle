@@ -1,0 +1,3 @@
+function parseSpec(s){const m=String(s||'').trim().match(/^(\d{3})\/(\d{2})R(\d{2})$/i);if(!m)throw new Error('规格应为 205/55R16');const width=+m[1],aspect=+m[2],rim=+m[3];if(width<80||width>500||aspect<20||aspect>95||rim<8||rim>30)throw new Error('规格数值超出本页支持范围');const side=width*aspect/100,diam= rim*25.4+2*side, circumference=Math.PI*diam;return {raw:`${width}/${aspect}R${rim}`,width,aspect,rim,side,diam,circumference};}
+function compare(base,candidate){const b=parseSpec(base),c=parseSpec(candidate);return {...c,diamDiff:c.diam-b.diam,diamPct:(c.diam/b.diam-1)*100,circPct:(c.circumference/b.circumference-1)*100,speedAt100:100*c.diam/b.diam,clearance:(c.diam-b.diam)/2};}
+module.exports={parseSpec,compare};
